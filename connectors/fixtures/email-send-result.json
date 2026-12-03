@@ -1,0 +1,8 @@
+{
+  "provider": "email",
+  "providerProfile": "gmail",
+  "actionId": "action-email-low-risk",
+  "providerResultId": "email_result_action-email-low-risk",
+  "status": "executed",
+  "auditAction": "external_write"
+}

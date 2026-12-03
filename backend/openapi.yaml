@@ -1,0 +1,613 @@
+openapi: 3.0.0
+info:
+  title: Nerva Inbox API
+  version: "1.0"
+servers:
+  - url: /api
+paths:
+  /inbox:
+    get:
+      operationId: listInbox
+      responses:
+        "200":
+          description: Inbox items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InboxItem"
+  /inbox/{id}:
+    get:
+      operationId: getInboxItem
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: Inbox item detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InboxItemDetail"
+  /inbox/{id}/archive:
+    post:
+      operationId: archiveInboxItem
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "204":
+          description: Archived
+  /tasks:
+    get:
+      operationId: listNervaTasks
+      responses:
+        "200":
+          description: Tasks extracted from messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NervaTask"
+  /tasks/{id}:
+    patch:
+      operationId: updateNervaTask
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTaskRequest"
+      responses:
+        "200":
+          description: Updated task
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NervaTask"
+  /connectors:
+    get:
+      operationId: listConnectors
+      responses:
+        "200":
+          description: Connector accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ConnectorAccount"
+  /connectors/{provider}/connect:
+    post:
+      operationId: connectProvider
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/ConnectorProvider"
+      responses:
+        "200":
+          description: OAuth authorization URL or connected account
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorConnectResponse"
+  /connectors/{provider}/status:
+    get:
+      operationId: getConnectorStatus
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/ConnectorProvider"
+      responses:
+        "200":
+          description: Connector status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorStatus"
+  /connectors/{provider}/sync:
+    post:
+      operationId: syncConnector
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/ConnectorProvider"
+      responses:
+        "200":
+          description: Connector sync result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorSyncResponse"
+  /connectors/{provider}/test:
+    post:
+      operationId: testConnector
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/ConnectorProvider"
+      responses:
+        "200":
+          description: Connector test result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorTestResponse"
+  /connector-actions/{id}/execute:
+    post:
+      operationId: executeConnectorAction
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: Connector action executed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorActionResult"
+        "409":
+          description: Connector action is not executable
+  /agent/runs:
+    post:
+      operationId: startAgentRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartAgentRunRequest"
+      responses:
+        "202":
+          description: Agent run accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentRun"
+  /agent/runs/{id}:
+    get:
+      operationId: getAgentRun
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: Agent run
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentRun"
+  /approvals/{id}/approve:
+    post:
+      operationId: approveAction
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Approval"
+  /approvals/{id}/reject:
+    post:
+      operationId: rejectAction
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: Rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Approval"
+  /activity:
+    get:
+      operationId: listActivity
+      responses:
+        "200":
+          description: Audit log entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuditLog"
+  /memory:
+    get:
+      operationId: getMemory
+      responses:
+        "200":
+          description: Memory and policy state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemoryState"
+    patch:
+      operationId: updateMemory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemoryPatch"
+      responses:
+        "200":
+          description: Updated memory
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemoryState"
+  /bridge/pair:
+    post:
+      operationId: pairBridge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BridgePairRequest"
+      responses:
+        "200":
+          description: Bridge credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BridgePairResponse"
+components:
+  parameters:
+    ID:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    ConnectorProvider:
+      type: string
+      enum: [wechat, lark, rss, email]
+    Risk:
+      type: string
+      enum: [low, medium, high]
+    InboxGroup:
+      type: string
+      enum: [decide, confirm, handled, updates, later, noise]
+    ConnectorAccount:
+      type: object
+      required: [id, ownerId, provider, status, scopes, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        ownerId: { type: string }
+        provider:
+          $ref: "#/components/schemas/ConnectorProvider"
+        status:
+          type: string
+          enum: [connected, pending, error]
+        displayName: { type: string }
+        scopes:
+          type: array
+          items: { type: string }
+        syncCursor: { type: string }
+        lastSyncStatus: { type: string, enum: [idle, running, succeeded, failed] }
+        lastError: { type: string }
+        lastSyncedAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+    InboxItem:
+      type: object
+      required: [id, group, risk, subject, summary, sourceItemId, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        group:
+          $ref: "#/components/schemas/InboxGroup"
+        risk:
+          $ref: "#/components/schemas/Risk"
+        subject: { type: string }
+        summary: { type: string }
+        sourceItemId: { type: string, format: uuid }
+        needsDecision: { type: boolean }
+        needsDraft: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    InboxItemDetail:
+      allOf:
+        - $ref: "#/components/schemas/InboxItem"
+        - type: object
+          properties:
+            thread:
+              type: array
+              items:
+                $ref: "#/components/schemas/MessageThreadItem"
+            agentRuns:
+              type: array
+              items:
+                $ref: "#/components/schemas/AgentRun"
+            approvals:
+              type: array
+              items:
+                $ref: "#/components/schemas/Approval"
+    MessageThreadItem:
+      type: object
+      required: [id, authorName, body, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        authorName: { type: string }
+        body: { type: string }
+        createdAt: { type: string, format: date-time }
+    NervaTask:
+      type: object
+      required: [id, title, status, priority, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        status:
+          type: string
+          enum: [todo, in_progress, waiting, done]
+        priority:
+          $ref: "#/components/schemas/Risk"
+        inboxItemId: { type: string, format: uuid }
+        next: { type: string }
+        dueAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+    UpdateTaskRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [todo, in_progress, waiting, done]
+    ConnectorConnectResponse:
+      type: object
+      required: [setupType, provider, account, nextAction]
+      properties:
+        setupType:
+          type: string
+          enum: [wechat_qrcode, local_cli, feed_config, email_config]
+        provider:
+          $ref: "#/components/schemas/ConnectorProvider"
+        account:
+          $ref: "#/components/schemas/ConnectorAccount"
+        nextAction: { type: string }
+        requiresApprovalForWrites: { type: boolean }
+        readOnly: { type: boolean }
+        bridgeRequired: { type: boolean }
+        command: { type: string }
+        supportsProvider: { type: string }
+        capabilities:
+          type: array
+          items: { type: string }
+        operation:
+          type: object
+          additionalProperties: true
+        qrStatus: { type: string }
+        qrCode:
+          type: object
+          properties:
+            imageBase64: { type: string }
+            expiresAt: { type: string, format: date-time }
+        capabilityCheck: { type: string }
+        commands:
+          type: object
+          additionalProperties: { type: string }
+    ConnectorStatus:
+      type: object
+      required: [provider, status, lastSyncStatus]
+      properties:
+        provider:
+          $ref: "#/components/schemas/ConnectorProvider"
+        status:
+          type: string
+          enum: [connected, pending, error]
+        lastSyncStatus:
+          type: string
+          enum: [idle, running, succeeded, failed]
+        lastError: { type: string }
+        lastSyncedAt: { type: string, format: date-time }
+        cursor: { type: string }
+        setup:
+          $ref: "#/components/schemas/ConnectorSetupState"
+    ConnectorSyncResponse:
+      type: object
+      required: [provider, workerOutput, cursor, run]
+      properties:
+        provider:
+          $ref: "#/components/schemas/ConnectorProvider"
+        workerOutput:
+          $ref: "#/components/schemas/ConnectorWorkerOutput"
+        cursor: { type: string }
+        run:
+          $ref: "#/components/schemas/ConnectorRun"
+    ConnectorWorkerOutput:
+      type: object
+      properties:
+        sourceItem:
+          type: object
+          additionalProperties: true
+        normalizedInboxItem:
+          type: object
+          additionalProperties: true
+        auditLog:
+          type: object
+          additionalProperties: true
+        providerResultId: { type: string }
+        auditBefore:
+          type: object
+          additionalProperties: true
+        auditAfter:
+          type: object
+          additionalProperties: true
+        error: { type: string }
+    ConnectorRun:
+      type: object
+      required: [id, provider, status, itemCount]
+      properties:
+        id: { type: string, format: uuid }
+        provider:
+          $ref: "#/components/schemas/ConnectorProvider"
+        status:
+          type: string
+          enum: [running, succeeded, failed]
+        itemCount: { type: integer }
+        error: { type: string }
+    ConnectorTestResponse:
+      type: object
+      required: [ok, provider]
+      properties:
+        ok: { type: boolean }
+        provider:
+          $ref: "#/components/schemas/ConnectorProvider"
+        mode: { type: string }
+        message: { type: string }
+        setup:
+          $ref: "#/components/schemas/ConnectorSetupState"
+        bridge:
+          type: object
+          properties:
+            required: { type: boolean }
+            capabilityCheck: { type: string }
+            cliInstalled: { type: boolean }
+    ConnectorActionResult:
+      type: object
+      required: [id, provider, status]
+      properties:
+        id: { type: string }
+        provider:
+          $ref: "#/components/schemas/ConnectorProvider"
+        status:
+          type: string
+          enum: [waiting_audit, waiting_approval, ready, executed]
+        providerResultId: { type: string }
+        executionPlan:
+          type: object
+          required: [provider, risk, approvalRequired, policyDecision]
+          properties:
+            provider:
+              $ref: "#/components/schemas/ConnectorProvider"
+            risk:
+              $ref: "#/components/schemas/Risk"
+            approvalRequired: { type: boolean }
+            policyDecision:
+              type: string
+              enum: [requires_approval, auto_execute_after_audit]
+        providerOperation:
+          type: object
+          additionalProperties: true
+        workerOutput:
+          $ref: "#/components/schemas/ConnectorWorkerOutput"
+    ConnectorSetupState:
+      type: object
+      required: [setupType]
+      properties:
+        setupType:
+          type: string
+          enum: [wechat_qrcode, local_cli, feed_config, email_config]
+        qrStatus:
+          type: string
+          enum: [waiting_scan, scanned, expired, connected, error]
+        expiresAt: { type: string, format: date-time }
+        operationPath: { type: string }
+        bridgeRequired: { type: boolean }
+        capabilityCheck: { type: string }
+        readOnly: { type: boolean }
+        supportsProvider: { type: string }
+        commands:
+          type: object
+          additionalProperties: { type: string }
+    StartAgentRunRequest:
+      type: object
+      required: [prompt]
+      properties:
+        prompt: { type: string }
+        context:
+          type: object
+          additionalProperties: { type: string }
+    AgentRun:
+      type: object
+      required: [id, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        status:
+          type: string
+          enum: [queued, running, completed, failed, cancelled]
+        bridgeId: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+    Approval:
+      type: object
+      required: [id, kind, status, description, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        kind:
+          type: string
+          enum: [draft, external_action]
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        description: { type: string }
+        actionId: { type: string }
+        decidedBy: { type: string }
+        decidedAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+    AuditLog:
+      type: object
+      required: [id, action, risk, detail, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        action: { type: string }
+        risk:
+          $ref: "#/components/schemas/Risk"
+        detail: { type: string }
+        referenceId: { type: string }
+        createdAt: { type: string, format: date-time }
+    MemoryState:
+      type: object
+      properties:
+        rules:
+          type: array
+          items:
+            $ref: "#/components/schemas/MemoryRule"
+        policyRules:
+          type: array
+          items:
+            $ref: "#/components/schemas/PolicyRule"
+    MemoryRule:
+      type: object
+      required: [id, kind, text]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string }
+        text: { type: string }
+    PolicyRule:
+      type: object
+      required: [id, trigger, outcome]
+      properties:
+        id: { type: string, format: uuid }
+        trigger: { type: string }
+        outcome: { type: string }
+    MemoryPatch:
+      type: object
+      properties:
+        addRules:
+          type: array
+          items:
+            $ref: "#/components/schemas/MemoryRule"
+        removeRuleIds:
+          type: array
+          items: { type: string, format: uuid }
+    BridgePairRequest:
+      type: object
+      required: [pairingCode, deviceName]
+      properties:
+        pairingCode: { type: string }
+        deviceName: { type: string }
+    BridgePairResponse:
+      type: object
+      required: [bridgeId, deviceToken]
+      properties:
+        bridgeId: { type: string, format: uuid }
+        deviceToken: { type: string }

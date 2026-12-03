@@ -1,0 +1,15 @@
+.next/
+node_modules/
+tsconfig.tsbuildinfo
+npm-debug.log*
+.DS_Store
+.env
+.env.*
+!.env.*.example
+.wrangler/
+.lark-cli/
+output/
+backups/
+*.dump
+*.pem
+*.key

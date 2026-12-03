@@ -1,0 +1,16 @@
+{
+  "provider": "email",
+  "providerProfile": "gmail",
+  "accountId": "email-primary",
+  "providerId": "email_msg_1",
+  "sourceKind": "message",
+  "receivedAt": "2026-06-08T09:12:00Z",
+  "from": {
+    "name": "Ana Iverson",
+    "relationship": "investor",
+    "tier": "vip"
+  },
+  "subject": "Term sheet - Ravel Seed revised",
+  "body": "Attached is the revised term sheet at a $24M post.",
+  "topics": ["fundraise", "valuation"]
+}

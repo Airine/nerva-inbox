@@ -1,0 +1,16 @@
+.DS_Store
+**/.DS_Store
+**/node_modules/
+**/.next/
+**/.wrangler/
+**/.lark-cli/
+**/.env
+**/.env.*
+!**/.env.*.example
+**/*.tsbuildinfo
+**/npm-debug.log*
+**/output/
+**/backups/
+**/*.dump
+**/*.pem
+**/*.key

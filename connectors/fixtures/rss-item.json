@@ -1,0 +1,11 @@
+{
+  "provider": "rss",
+  "accountId": "rss-primary",
+  "providerId": "https://example.com/papers/calibration-1",
+  "sourceKind": "feed_item",
+  "receivedAt": "2026-06-08T07:30:00Z",
+  "feedUrl": "https://example.com/research.xml",
+  "subject": "LLM-as-judge calibration",
+  "body": "New paper from research feed about judge-model calibration.",
+  "topics": ["research"]
+}

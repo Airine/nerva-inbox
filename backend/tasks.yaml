@@ -1,0 +1,93 @@
+tasks:
+  - name: SyncWechat
+    description: Sync WeChat messages through the ChuAPI/WTAPI account bridge.
+    parameters:
+      type: object
+      required: [connectorAccountId]
+      properties:
+        connectorAccountId:
+          type: string
+          format: uuid
+    retryPolicy:
+      interval: 1m
+      maxAttempts: 3
+    timeout: 5m
+  - name: SyncLarkMessages
+    description: Sync Feishu/Lark messages through lark-cli IM commands.
+    parameters:
+      type: object
+      required: [connectorAccountId]
+      properties:
+        connectorAccountId:
+          type: string
+          format: uuid
+    retryPolicy:
+      interval: 1m
+      maxAttempts: 3
+    timeout: 5m
+  - name: SyncLarkCalendar
+    description: Sync Feishu/Lark Calendar events through lark-cli calendar commands.
+    parameters:
+      type: object
+      required: [connectorAccountId]
+      properties:
+        connectorAccountId:
+          type: string
+          format: uuid
+    retryPolicy:
+      interval: 2m
+      maxAttempts: 3
+    timeout: 5m
+  - name: PollRSS
+    description: Poll RSS feeds and create read-later inbox items.
+    cronjob:
+      cronExpression: "0 */15 * * * *"
+    parameters:
+      type: object
+      properties:
+        connectorAccountId:
+          type: string
+          format: uuid
+    retryPolicy:
+      interval: 5m
+      maxAttempts: 3
+    timeout: 2m
+  - name: SyncEmail
+    description: Sync generic Email accounts through IMAP-compatible providers, including Gmail.
+    parameters:
+      type: object
+      required: [connectorAccountId]
+      properties:
+        connectorAccountId:
+          type: string
+          format: uuid
+    retryPolicy:
+      interval: 2m
+      maxAttempts: 3
+    timeout: 5m
+  - name: DispatchExternalAction
+    description: Execute an approved or low-risk auto-approved external action.
+    parameters:
+      type: object
+      required: [externalActionId]
+      properties:
+        externalActionId:
+          type: string
+          format: uuid
+    retryPolicy:
+      interval: 30s
+      maxAttempts: 2
+    timeout: 2m
+  - name: StartCodexRun
+    description: Queue a Codex run for the paired local bridge.
+    parameters:
+      type: object
+      required: [agentRunId]
+      properties:
+        agentRunId:
+          type: string
+          format: uuid
+    retryPolicy:
+      interval: 30s
+      maxAttempts: 2
+    timeout: 10m

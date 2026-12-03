@@ -1,0 +1,8 @@
+{
+  "provider": "lark",
+  "actionId": "action-lark-low-risk",
+  "providerResultId": "lark_result_action-lark-low-risk",
+  "status": "executed",
+  "command": "lark-cli im +messages-send",
+  "auditAction": "external_write"
+}

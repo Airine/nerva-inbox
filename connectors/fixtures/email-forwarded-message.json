@@ -1,0 +1,9 @@
+{
+  "providerMessageId": "gmail-forwarded-message-1",
+  "messageId": "<gmail-forwarded-message-1@mail.gmail.com>",
+  "to": "owner_example_com.a1b2c3@inbox.example.test",
+  "from": "ana@example.com",
+  "subject": "Term sheet - Ravel Seed revised",
+  "text": "Attached is the revised term sheet at a $24M post.",
+  "receivedAt": "2026-06-12T04:05:00Z"
+}

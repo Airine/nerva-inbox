@@ -1,0 +1,19 @@
+{
+  "provider": "wechat",
+  "accountId": "wechat-primary",
+  "providerId": "wx_msg_1",
+  "sourceKind": "message",
+  "receivedAt": "2026-06-08T09:00:00Z",
+  "from": {
+    "name": "Lena Abebe",
+    "relationship": "partner"
+  },
+  "conversation": {
+    "id": "room_123",
+    "kind": "group",
+    "name": "Seed Investors"
+  },
+  "subject": "Intro to Cortex Health?",
+  "body": "Would you want a warm intro to Raj at Cortex?",
+  "topics": ["sales", "intro"]
+}

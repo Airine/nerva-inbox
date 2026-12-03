@@ -1,0 +1,59 @@
+name: nerva-inbox
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nerva_inbox
+      POSTGRES_USER: nerva
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the private env file}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nerva -d nerva_inbox"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # No host port: only the app and explicit docker compose exec can reach it.
+
+  app:
+    image: ${NERVA_IMAGE:-nerva-inbox:local}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL for db host with URL-encoded credentials}
+      NERVA_ACCESS_TOKEN: ${NERVA_ACCESS_TOKEN:?Set a random access token of at least 32 characters}
+      NERVA_STATE_ENCRYPTION_KEY: ${NERVA_STATE_ENCRYPTION_KEY:?Set a separate 64-character hex encryption key}
+      NERVA_ALLOW_EXTERNAL_WRITES: ${NERVA_ALLOW_EXTERNAL_WRITES:-false}
+      NERVA_LOCALFS_ROOT: /var/lib/nerva/artifacts
+      NERVA_EMAIL_INBOUND_SECRET: ${NERVA_EMAIL_INBOUND_SECRET:-}
+      NERVA_EMAIL_FORWARDING_DOMAIN: ${NERVA_EMAIL_FORWARDING_DOMAIN:-}
+      NERVA_BRIDGE_TOKEN: ${NERVA_BRIDGE_TOKEN:-}
+      NERVA_BRIDGE_PAIRING_CODE: ${NERVA_BRIDGE_PAIRING_CODE:-}
+    ports:
+      - "127.0.0.1:${NERVA_HTTP_PORT:-3100}:3000"
+    volumes:
+      - artifacts:/var/lib/nerva/artifacts
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=256m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  database:
+  artifacts:

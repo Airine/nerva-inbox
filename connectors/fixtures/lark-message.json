@@ -1,0 +1,19 @@
+{
+  "provider": "lark",
+  "accountId": "lark-primary",
+  "providerId": "om_lark_1",
+  "sourceKind": "message",
+  "receivedAt": "2026-06-08T08:47:00Z",
+  "from": {
+    "name": "Devin Park",
+    "relationship": "cofounder",
+    "tier": "vip"
+  },
+  "chat": {
+    "id": "oc_eng_oncall",
+    "name": "#eng-oncall"
+  },
+  "subject": "Prod latency before Northwind demo",
+  "body": "Eval-worker p95 is 3.2s. Do we roll back or ship the cache fix?",
+  "topics": ["prod", "customer"]
+}

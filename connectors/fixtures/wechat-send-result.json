@@ -1,0 +1,8 @@
+{
+  "provider": "wechat",
+  "actionId": "action-wechat-approved",
+  "providerResultId": "wechat_result_action-wechat-approved",
+  "status": "executed",
+  "requiresApproval": true,
+  "auditAction": "external_write"
+}
